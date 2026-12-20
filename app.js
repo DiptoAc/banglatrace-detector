@@ -259,11 +259,12 @@ async function loadConfig() {
 
 async function loadModel() {
   try {
+    els.warning.textContent = 'Loading the local model…';
     const response = await fetch('model.json');
     if (!response.ok) throw new Error(`Model request failed (${response.status})`);
     state.model = await response.json();
     els.version.textContent = `Local model: ${state.model.version}`;
-    els.f1.textContent = `${(state.model.training.validation.macroF1 * 100).toFixed(1)}%`;
+    if (els.f1) els.f1.textContent = `${(state.model.training.validation.macroF1 * 100).toFixed(1)}%`;
     updateInputState();
   } catch (error) {
     els.warning.textContent = 'The local model could not load. Open this folder through its local server.';
