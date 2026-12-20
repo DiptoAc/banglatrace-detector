@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A privacy-first Bengali AI-text detection research prototype based on the thesis methodology.">
+  <meta name="description" content="A privacy-first Bengali AI-text detection research prototype using a lexical n-gram model that runs entirely in the browser.">
   <title>BanglaTrace — Bengali AI Text Detector</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23102a43'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='40' fill='white'%3Eব%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
@@ -28,7 +28,7 @@
       <div class="hero-copy">
         <p class="eyebrow">Bengali authorship decision support</p>
         <h1 id="hero-title">Check whether Bengali text resembles <span>AI-generated writing</span></h1>
-        <p class="hero-lead">Paste Bengali text to receive an AI-likelihood score, an uncertainty-aware verdict, and responsible review guidance. Choose private on-device analysis or stronger semantic analysis.</p>
+        <p class="hero-lead">Paste Bengali text to receive an AI-likelihood score, an uncertainty-aware verdict, and responsible review guidance. The shipped lexical n-gram model runs privately in your browser.</p>
         <div class="hero-points" aria-label="Key features">
           <span>বাংলা-aware features</span>
           <span>Calibrated probability</span>
@@ -52,7 +52,7 @@
           <p class="eyebrow">Interactive detector</p>
           <h2 id="detector-title">Analyze a Bengali passage</h2>
         </div>
-        <p>For the most stable signal, use 40–400 words—the document range used by the thesis preprocessing protocol.</p>
+        <p>For the most stable signal, use 40–400 words; shorter texts are damped toward “Uncertain.”</p>
       </div>
 
       <div class="detector-grid">
@@ -138,23 +138,23 @@
     <section class="method-section" id="method" aria-labelledby="method-title">
       <div class="method-copy">
         <p class="eyebrow">Method</p>
-        <h2 id="method-title">A hybrid detector designed for stronger generalization</h2>
-        <p>Private local mode uses normalized Bengali word and character patterns learned from the repository data. Advanced mode adds multilingual semantic review of discourse structure, formulaic progression, stylistic uniformity, and human idiosyncrasy.</p>
-        <p>The two independent signals are combined according to semantic confidence. This reduces reliance on exact phrases seen in the small training set and improves the assessment of polished, previously unseen model output.</p>
+        <h2 id="method-title">A lexical n-gram model that runs entirely in your browser</h2>
+        <p>The shipped model is a trained linear lexical n-gram model that runs entirely in the browser. Its 7,000 weighted features combine word unigrams, word bigrams, and Bengali character 3–5-grams, and sigmoid calibration turns the weighted score into a probability-like estimate.</p>
+        <p>The model was trained and validated on 1,573 labeled records (1,035 human-written and 538 LLM-generated; 1,254 training and 319 validation). On the validation set it reached 90.0% accuracy and 88.4% macro F1, with 93.0% precision and 77.3% recall for the LLM class. Short texts are damped toward “Uncertain,” and every score is probabilistic — not proof of authorship.</p>
       </div>
       <div class="method-flow" aria-label="Detection process">
         <div><span>01</span><strong>Normalize</strong><small>NFC, whitespace, URLs and email</small></div>
-        <div><span>02</span><strong>Local signal</strong><small>Word 1–2 and character 3–5 grams</small></div>
-        <div><span>03</span><strong>Semantic signal</strong><small>Discourse, style, consistency, and context</small></div>
-        <div><span>04</span><strong>Combine & review</strong><small>Confidence-weighted score and human guidance</small></div>
+        <div><span>02</span><strong>Lexical features</strong><small>Word 1–2 and character 3–5 grams</small></div>
+        <div><span>03</span><strong>Linear score</strong><small>7,000 weighted n-gram features</small></div>
+        <div><span>04</span><strong>Calibrate & review</strong><small>Sigmoid calibration and human guidance</small></div>
       </div>
     </section>
 
     <section class="evidence-strip" aria-label="Research context">
-      <div><strong>6</strong><span>Writing domains in the thesis design</span></div>
-      <div><strong>12</strong><span>Generator families considered</span></div>
-      <div><strong>5000</strong><span>Labeled repository records used</span></div>
-      <div><strong>94.3%</strong><span>Validation macro F1</span></div>
+      <div><strong>7,000</strong><span>Weighted lexical features</span></div>
+      <div><strong>1,573</strong><span>Labeled records</span></div>
+      <div><strong>88.4%</strong><span>Validation macro F1</span></div>
+      <div><strong>100%</strong><span>In-browser analysis</span></div>
     </section>
 
     <section class="limitations-section" id="limitations" aria-labelledby="limitations-title">
@@ -171,7 +171,7 @@
   </main>
 
   <footer>
-    <div><strong>BanglaTrace</strong><span>Thesis demonstration interface</span></div>
+    <div><strong>BanglaTrace</strong><span>Research prototype · Lexical n-gram model</span></div>
     <p>Model output supports review; it does not determine authorship.</p>
   </footer>
 </body>
